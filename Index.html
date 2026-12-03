@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Model Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 650px; margin: 40px auto; padding: 20px; background: #f5f7fb; color: #1f2937; }
+    .card { background: #ffffff; padding: 24px; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.08); }
+    textarea { width: 100%; height: 100px; padding: 10px; margin-top: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 15px; }
+    button { margin-top: 12px; padding: 10px 18px; background: #2563eb; color: white; border: none; border-radius: 8px; font-size: 15px; cursor: pointer; }
+    .output { margin-top: 18px; padding: 14px; background: #eff6ff; border-left: 4px solid #2563eb; border-radius: 6px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>AI Model Demo Interface</h2>
+    <p>Enter a topic or question to test the web interface.</p>
+    <textarea id="promptInput" placeholder="Type your prompt here..."></textarea>
+    <button onclick="runDemo()">Run Model</button>
+    <div id="outputBox" class="output"></div>
+  </div>
+  <script>
+    function runDemo() {
+      const val = document.getElementById("promptInput").value.trim();
+      const box = document.getElementById("outputBox");
+      box.style.display = "block";
+      if (!val) { box.innerHTML = "<strong>Notice:</strong> Please enter a prompt first."; return; }
+      box.innerHTML = "<strong>AI Output:</strong> Processed prompt \"" + val + "\" — ready for model inference and structured results.";
+    }
+  </script>
+</body>
+</html>
